@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScamShield — Smart Scam & Link Radar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <main class="container">
+    <nav class="topbar">
+      <div class="brand">
+        <span class="brand-icon">🛡️</span>
+        <span>ScamShield</span>
+      </div>
+      <span class="pill">Instant Red-Flag Radar</span>
+    </nav>
+
+    <header class="hero">
+      <h1>Spot scams <span class="gradient-text">before</span> you click.</h1>
+      <p>Paste a suspicious text, urgent alert, prize offer, or unknown URL to check common scam signals in seconds.</p>
+    </header>
+
+    <section class="panel">
+      <div class="panel-head">
+        <label for="scam-input">Paste Message or Link</label>
+        <span id="char-count" class="muted">0 chars</span>
+      </div>
+
+      <textarea
+        id="scam-input"
+        rows="5"
+        placeholder="Example: Urgent! Your bank account will be blocked in 2 hours. Click bit.ly/verify-now and share your OTP..."
+      ></textarea>
+
+      <div class="btn-row">
+        <button id="scan-btn" type="button" class="btn btn-primary">Scan Now</button>
+        <button id="demo-btn" type="button" class="btn btn-ghost">Try Sample Scam</button>
+        <button id="clear-btn" type="button" class="btn btn-ghost">Clear</button>
+      </div>
+    </section>
+
+    <section id="result-panel" class="panel result-panel hidden" aria-live="polite">
+      <div class="result-top">
+        <div>
+          <span class="eyebrow">Risk Assessment</span>
+          <h2 id="risk-title">Low Risk</h2>
+        </div>
+        <div class="score-box">
+          <span id="risk-score">0</span>
+          <small>/ 100</small>
+        </div>
+      </div>
+
+      <div class="meter-track">
+        <div id="meter-fill" class="meter-fill"></div>
+      </div>
+
+      <p id="risk-desc" class="result-desc"></p>
+      <ul id="signals-list" class="signals-list"></ul>
+    </section>
+
+    <footer class="footer">
+      Built for quick everyday safety checks • Always verify via official sources.
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
